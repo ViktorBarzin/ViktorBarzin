@@ -1,6 +1,6 @@
 # The datacenter page
 
-Source of the interactive steampunk walk-through linked from the profile, and of `../datacenter.gif`.
+Source of the interactive steampunk walk-through of the homelab, and of the GIF in the infra README (`docs/images/datacenter.gif` there).
 
 - `drawings/`: the three scenes, made with Codex image generation from photos of the real rack, and the prompts used.
 - `facts.json`: the number on each card, with the query that produced it (read 29 Dec 2026).
