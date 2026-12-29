@@ -1,12 +1,14 @@
 # Viktor Barzin
 
-Production engineer at Meta, London. I run a homelab of 100+ services on Kubernetes, managed as code and looked after by agents, and I contribute back to the open-source projects it runs on.
+Production Engineer at Meta by day. By night I run a mini datacenter at home: 100+ services, all in code, and I am my own on-call.
 
 [viktorbarzin.me](https://viktorbarzin.me) · [LinkedIn](https://www.linkedin.com/in/viktor-barzin) · [me@viktorbarzin.me](mailto:me@viktorbarzin.me) · [Forgejo](https://forgejo.viktorbarzin.me/viktor), where most of my work lives
 
-## The homelab
+[![My mini datacenter, drawn steampunk. Click to explore it.](datacenter.gif)](https://pages.viktorbarzin.me/p/3f4e609ab0717276889b3786589037f6/)
 
-Two homes, Sofia and London, one cluster. Family and friends use it every day.
+<sub>Click it to walk through the room, inside the rack and the cluster town. Photos of the real thing are in <a href="https://github.com/ViktorBarzin/infra">infra</a>.</sub>
+
+## The homelab
 
 | Layer | What runs it |
 |---|---|
@@ -21,14 +23,20 @@ Two homes, Sofia and London, one cluster. Family and friends use it every day.
 
 All of it is in [infra](https://github.com/ViktorBarzin/infra): every service is a stack, every change is a commit.
 
-### What runs there
+### Problems I over-engineered away
 
-- **Photos and files:** Immich, Nextcloud, Paperless, Stirling PDF
-- **Home:** Home Assistant in both homes, Frigate cameras, Homebox, Tandoor recipes
-- **Passwords and identity:** Vaultwarden, Vault, Authentik
-- **Media:** Navidrome, Audiobookshelf, Calibre, Stremio with NVIDIA transcoding
-- **Productivity:** Linkwarden, Excalidraw, Actual Budget, ntfy, a mail server
-- **Development:** Forgejo, Woodpecker, local LLMs on the GPU through llama.cpp
+- Google Photos bills → Immich on the GPU
+- Family calendars and contacts → Nextcloud
+- Paper mail → Paperless
+- Passwords → Vaultwarden
+- Who is at the door → Frigate on the GPU
+- Where was I that day → Dawarich
+- Something to watch → Stremio with NVIDIA transcoding
+- Live TV and F1 → [tv](https://tv.viktorbarzin.me), an app I wrote
+- Music and audiobooks → Navidrome, Audiobookshelf
+- London flat hunt → [Wrongmove](https://wrongmove.viktorbarzin.me), an app I wrote
+- New app in minutes → [app-stack](https://github.com/ViktorBarzin/app-stack)
+- GitHub limits → Forgejo and Woodpecker
 
 ### Agents that run it
 
