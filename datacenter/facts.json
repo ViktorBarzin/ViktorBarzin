@@ -1,0 +1,268 @@
+{
+  "alert-fixer": {
+    "title": "Alert fixer",
+    "what": "An AI agent that picks up every firing alert, finds the cause, and fixes it in code or asks Viktor one precise question.",
+    "number": "141+ alerts fixed since 10 Dec 2026",
+    "number_source": "Count of verdict=='fixed' entries in the history of /persistent/alert-fixer/state.json in the claude-agent-service pod (2026-12-29 ~16:40 UTC); 131 of them came with a commit. History keeps the last 10 verdicts per alert name, so this is a lower bound.",
+    "link": "https://github.com/ViktorBarzin/infra/tree/master/stacks/claude-agent-service"
+  },
+  "issue-responder": {
+    "title": "Issue responder",
+    "what": "An AI agent that takes each issue marked 'broken' in the infra tracker, investigates, ships a fix and closes it, or hands it to Viktor.",
+    "number": "110 broken-service issues closed",
+    "number_source": "Forgejo DB: distinct issues in viktor/infra labelled 'broken' with a close event posted by the agent's account, since 25 Aug 2026 (2026-12-29 ~16:40 UTC). Viktor closed 71 others; 186 'broken' issues in total.",
+    "link": "https://github.com/ViktorBarzin/infra/tree/master/stacks/claude-agent-service"
+  },
+  "woodpecker": {
+    "title": "Woodpecker CI",
+    "what": "Runs deploys and Terraform applies inside the cluster; builds and tests run on GitHub Actions instead.",
+    "number": "7,888 pipeline runs in 30 days",
+    "number_source": "kubectl exec -n dbaas <cnpg primary> -c postgres -- psql -d woodpecker -Atc \"select count(*) from pipelines where to_timestamp(created) > now()-interval '30 days'\" (2026-12-29 ~16:40 UTC); 7,302 succeeded, across 62 repos.",
+    "link": "https://github.com/ViktorBarzin/infra/tree/master/stacks/woodpecker"
+  },
+  "vault": {
+    "title": "Vault",
+    "what": "The one place every password, token and key lives; apps get theirs synced in and database passwords rotate weekly.",
+    "number": "409 secrets synced into the cluster",
+    "number_source": "kubectl get externalsecrets -A --no-headers | wc -l (2026-12-29 ~16:40 UTC)",
+    "link": "https://github.com/ViktorBarzin/infra/tree/master/stacks/vault"
+  },
+  "authentik": {
+    "title": "Authentik",
+    "what": "Single sign-on for the homelab: one login for family and friends across the web apps.",
+    "number": "66 apps behind one login",
+    "number_source": "kubectl exec -n dbaas <cnpg primary> -c postgres -- psql -d authentik -Atc \"select count(*) from authentik_core_application\" (2026-12-29 ~16:40 UTC)",
+    "link": "https://github.com/ViktorBarzin/infra/tree/master/stacks/authentik"
+  },
+  "crowdsec": {
+    "title": "CrowdSec",
+    "what": "Watches web traffic and blocks attacking IP addresses, sharing a blocklist with other CrowdSec users.",
+    "number": "19,855 IPs blocked right now",
+    "number_source": "kubectl exec -n dbaas <cnpg primary> -c postgres -- psql -d crowdsec -Atc \"select count(*) from decisions where until > now()\" (2026-12-29 ~16:40 UTC); 15,704 from the community list, 4,145 imported, 6 found locally.",
+    "link": "https://github.com/ViktorBarzin/infra/tree/master/stacks/crowdsec"
+  },
+  "kubernetes": {
+    "title": "Kubernetes",
+    "what": "The cluster that runs almost every service here, spread over six virtual machines on one server.",
+    "number": "403 running pods",
+    "number_source": "kubectl get pods -A --field-selector=status.phase=Running --no-headers | wc -l (2026-12-29 ~16:40 UTC); count(kube_node_info) = 6 nodes, kubelet v1.35.12.",
+    "link": "https://github.com/ViktorBarzin/infra"
+  },
+  "opentofu": {
+    "title": "OpenTofu",
+    "what": "Every piece of infrastructure is written as code and applied by OpenTofu through Terragrunt; CI applies master every hour.",
+    "number": "187 stacks",
+    "number_source": "git ls-files stacks | cut -d/ -f2 | sort -u | wc -l in the infra repo (2026-12-29 ~16:40 UTC); each has a terragrunt.hcl.",
+    "link": "https://github.com/ViktorBarzin/infra/tree/master/stacks"
+  },
+  "family": {
+    "title": "Family and friends",
+    "what": "The people who use these services every day: photos, passwords, TV, documents and smart homes.",
+    "number": "31 people with accounts",
+    "number_source": "kubectl exec -n dbaas <cnpg primary> -c postgres -- psql -d authentik -Atc \"select count(*) from authentik_core_user where is_active and type='internal'\" (2026-12-29 ~16:40 UTC); service and machine accounts excluded.",
+    "link": null
+  },
+  "on-call": {
+    "title": "On call: Viktor",
+    "what": "Viktor builds and runs all of it; the agents fix what they can and message him only for decisions or walls.",
+    "number": "79 questions from the agents since 10 Dec 2026",
+    "number_source": "Count of escalation records with a T3 thread link in ~/.local/state/t3-escalate/*.json on the dev VM (2026-12-29 ~16:40 UTC); matches alert_fixer_escalations_total{result=\"ok\"} = 78.",
+    "link": null
+  },
+  "nvidia-t4": {
+    "title": "NVIDIA Tesla T4",
+    "what": "A 70-watt data-centre GPU shared by photo search, face recognition, camera detection, video transcoding and a local language model.",
+    "number": "16 GB GPU memory, 32 W average",
+    "number_source": "homelab metrics query 'nvidia_tesla_t4_DCGM_FI_DEV_FB_USED + _FB_FREE + _FB_RESERVED' = 15,359 MiB; 'avg_over_time(nvidia_tesla_t4_DCGM_FI_DEV_POWER_USAGE[1d])' = 32.0 W (2026-12-29 ~16:40 UTC)",
+    "link": "https://github.com/ViktorBarzin/infra/tree/master/stacks/nvidia"
+  },
+  "ups": {
+    "title": "UPS",
+    "what": "A 2 kVA online UPS keeps the server running through power cuts; a watchdog shuts the server down cleanly when the battery runs low.",
+    "number": "2 kVA, 18% load",
+    "number_source": "homelab metrics query 'ups_upsIdentModel' (UPS2000 2kVA) and 'ups_upsOutputPercentLoad' = 18 (2026-12-29 ~16:40 UTC). Its runtime estimate is not used: it reads high because the server's main supply is on a separate feed.",
+    "link": "https://github.com/ViktorBarzin/infra/tree/master/scripts/server_safe_poweroff"
+  },
+  "cabinet": {
+    "title": "Cabinet",
+    "what": "The cabinet in Sofia that holds the server, the UPS and the network gear.",
+    "number": "279 W average server draw",
+    "number_source": "homelab metrics query 'avg_over_time(sum(r730_idrac_amperageProbeReading{amperageProbeIndex=\"3\"})[1d:5m])' = 279.0 W, iDRAC 'System Board Pwr Consumption' (2026-12-29 ~16:40 UTC). Server only, not the whole cabinet.",
+    "link": null
+  },
+  "r730": {
+    "title": "Dell PowerEdge R730",
+    "what": "The one physical server in Sofia: a 22-core Xeon E5-2699 v4 with 272 GB of RAM and seven disks.",
+    "number": "22 cores, 272 GB RAM, 7 disks",
+    "number_source": "iDRAC SNMP via homelab metrics query: r730_idrac_processorDeviceCoreCount = 22 (44 threads), sum(r730_idrac_memoryDeviceSize) = 285,212,672 MB-units = 272 GiB in 10 DIMMs, count(r730_idrac_physicalDiskCapacityInMB) = 7 disks, about 26.8 TB raw (2026-12-29 ~16:40 UTC)",
+    "link": null
+  },
+  "proxmox": {
+    "title": "Proxmox VE",
+    "what": "The hypervisor on the R730 that splits it into virtual machines: the Kubernetes nodes, firewall, dev VM, Windows and Home Assistant.",
+    "number": "12 running VMs",
+    "number_source": "qm list on the Proxmox host, read-only, count of status 'running' (2026-12-29 ~16:40 UTC); pve-manager 9.3.1.",
+    "link": null
+  },
+  "k8s-vms": {
+    "title": "Kubernetes VMs",
+    "what": "Six virtual machines form the cluster: one control plane and five workers, four of them on Flatcar Linux.",
+    "number": "56 vCPUs, 180 GiB RAM",
+    "number_source": "homelab metrics query 'sum(machine_cpu_cores)' = 56 and 'sum(kube_node_status_capacity{resource=\"memory\"})' = 193,398,591,488 bytes (2026-12-29 ~16:40 UTC)",
+    "link": "https://github.com/ViktorBarzin/infra/tree/master/stacks/k8s-flatcar-workers"
+  },
+  "opnsense": {
+    "title": "OPNsense",
+    "what": "The firewall and router VM: it separates the home, management and cluster networks and ends the WireGuard tunnels to other sites.",
+    "number": "8 vCPUs, 8 GB RAM",
+    "number_source": "qm config 100 on the Proxmox host, read-only (2026-12-29 ~16:40 UTC)",
+    "link": "https://github.com/ViktorBarzin/infra/tree/master/stacks/opnsense"
+  },
+  "devvm": {
+    "title": "Dev VM",
+    "what": "The shared development machine where Viktor and the AI coding agents work, each user in their own account.",
+    "number": "2,315 agent sessions in 30 days",
+    "number_source": "homelab claude-sessions sql \"SELECT count() FROM claude.all_sessions WHERE started > now() - INTERVAL 30 DAY\" (2026-12-29 ~16:40 UTC); the VM has 32 vCPUs and 32 GB (qm config 102).",
+    "link": "https://github.com/ViktorBarzin/infra/tree/master/stacks/devvm"
+  },
+  "windows-vm": {
+    "title": "Windows VM",
+    "what": "A shared Windows desktop for family apps and agent access to Windows; a Windows Server 2025 VM is taking over from it.",
+    "number": "16 vCPUs, 12 GB RAM",
+    "number_source": "qm config 300 on the Proxmox host, read-only (2026-12-29 ~16:40 UTC)",
+    "link": "https://github.com/ViktorBarzin/infra/tree/master/stacks/windows-server-eval"
+  },
+  "storage": {
+    "title": "Storage",
+    "what": "Disks shared over NFS for media and app files, plus encrypted block volumes for databases, with nightly snapshots and off-site copies.",
+    "number": "163 volumes, 4.0 TB on NFS",
+    "number_source": "kubectl get pvc -A --no-headers | wc -l = 163; homelab metrics query 'node_filesystem_size_bytes - node_filesystem_avail_bytes' on job proxmox-host, /srv/nfs = 3.97 TB of 4.33 TB, /srv/nfs-ssd = 0.17 TB (2026-12-29 ~16:40 UTC)",
+    "link": "https://github.com/ViktorBarzin/infra/tree/master/stacks/nfs-csi"
+  },
+  "gpu-passthrough": {
+    "title": "GPU passthrough",
+    "what": "The T4 card is handed straight to one Kubernetes VM, and the apps on it take turns sharing the GPU.",
+    "number": "9 pods share one GPU",
+    "number_source": "kubectl get pods -A -o json: running pods with an nvidia.com/gpu limit (2026-12-29 ~16:40 UTC); lspci on the host shows the Tesla T4.",
+    "link": "https://github.com/ViktorBarzin/infra/tree/master/stacks/nvidia"
+  },
+  "london": {
+    "title": "London standby",
+    "what": "A Dell Precision in Viktor's London flat, joined over WireGuard, that can wake and run the most-needed apps while the Sofia server is off.",
+    "number": "31 apps can move there",
+    "number_source": "homelab maintenance check, first line 'Moved set: 31 Deployments, 21.4 GiB of memory (the Precision has 48 GB)' (2026-12-29 ~16:40 UTC). The same check reports 7 blockers today, so a window would not start.",
+    "link": "https://github.com/ViktorBarzin/infra/blob/master/docs/architecture/maintenance-window.md"
+  },
+  "immich": {
+    "title": "Immich",
+    "what": "The family photo library: phones back up here, with face recognition and search by what is in the picture.",
+    "number": "203k photos and videos",
+    "number_source": "kubectl exec -n immich deploy/immich-postgresql -- psql -Atc 'SELECT type, count(*) FROM asset WHERE \"deletedAt\" IS NULL GROUP BY type' = 188,056 images + 15,005 videos (2026-12-29 ~16:40 UTC)",
+    "link": "https://github.com/ViktorBarzin/infra/tree/master/stacks/immich"
+  },
+  "nextcloud": {
+    "title": "Nextcloud",
+    "what": "File sync and sharing, a self-hosted alternative to Google Drive.",
+    "number": "1,454 files",
+    "number_source": "kubectl exec -n dbaas <cnpg primary> -c postgres -- psql -d nextcloud -Atc \"select count(*) from oc_filecache f join oc_mimetypes m on m.id=f.mimetype where m.mimetype<>'httpd/unix-directory' and f.path like 'files/%'\" (2026-12-29 ~16:40 UTC); 3.6 GB in user folders. Previews and app data excluded.",
+    "link": "https://github.com/ViktorBarzin/infra/tree/master/stacks/nextcloud"
+  },
+  "paperless": {
+    "title": "Paperless-ngx",
+    "what": "Scans and paper mail become searchable PDFs, tagged and filed automatically.",
+    "number": "14,573 documents",
+    "number_source": "kubectl exec -n dbaas <cnpg primary> -c postgres -- psql -d paperless_ngx -Atc \"select count(*) from documents_document where deleted_at is null\" (2026-12-29 ~16:40 UTC)",
+    "link": "https://github.com/ViktorBarzin/infra/tree/master/stacks/paperless-ngx"
+  },
+  "vaultwarden": {
+    "title": "Vaultwarden",
+    "what": "The family password manager, compatible with the Bitwarden apps.",
+    "number": "1,260 saved items",
+    "number_source": "Read-only copy of /data/db.sqlite3 from the vaultwarden pod into RAM, then SELECT count(*) FROM ciphers WHERE deleted_at IS NULL; copy deleted at once (2026-12-29 ~16:40 UTC). Excludes writes still in the WAL file, so it may be off by a few.",
+    "link": "https://github.com/ViktorBarzin/infra/tree/master/stacks/vaultwarden"
+  },
+  "home-assistant": {
+    "title": "Home Assistant",
+    "what": "Runs the smart homes in Sofia and London: lights, heating, power, solar and presence.",
+    "number": "3,211 devices and sensors",
+    "number_source": "GET /api/states on ha-sofia.viktorbarzin.me (2,577 entities) and ha-london.viktorbarzin.me (634) with the API token from homelab ha token (2026-12-29 ~16:40 UTC)",
+    "link": "https://github.com/ViktorBarzin/infra/blob/master/docs/architecture/home-automation.md"
+  },
+  "frigate": {
+    "title": "Frigate",
+    "what": "Records the security cameras and spots people and cars with the GPU.",
+    "number": "7 cameras",
+    "number_source": "kubectl exec -n frigate deploy/frigate -- curl -s localhost:5000/api/config, count of cameras, all enabled (2026-12-29 ~16:40 UTC)",
+    "link": "https://github.com/ViktorBarzin/infra/tree/master/stacks/frigate"
+  },
+  "stremio": {
+    "title": "Stremio",
+    "what": "A self-hosted Stremio server for films and series, streamed to the family's TVs and phones.",
+    "number": "22 add-ons backed up",
+    "number_source": "homelab metrics query 'stremio_account_backup_addon_count' = 22 (2026-12-29 ~16:40 UTC)",
+    "link": "https://github.com/ViktorBarzin/infra/tree/master/stacks/stremio"
+  },
+  "tv": {
+    "title": "TV",
+    "what": "Viktor's own live TV app: it finds working streams for each channel, repairs broken ones by itself, and plays on the family's TVs.",
+    "number": "998 viewings in 30 days",
+    "number_source": "kubectl exec -n dbaas <cnpg primary> -c postgres -- psql -d tv -Atc \"select count(*) from viewings where opened_at > now()-interval '30 days'\" (2026-12-29 ~16:40 UTC)",
+    "link": "https://github.com/ViktorBarzin/infra/tree/master/stacks/tv"
+  },
+  "navidrome-audiobookshelf": {
+    "title": "Navidrome and Audiobookshelf",
+    "what": "Music streaming like a private Spotify, and an audiobook player that remembers where you stopped.",
+    "number": "2,896 songs, 35 audiobooks",
+    "number_source": "Read-only copies of navidrome.db (SELECT count(*) FROM media_file) and absdatabase.sqlite (SELECT count(*) FROM books), deleted after (2026-12-29 ~16:40 UTC)",
+    "link": "https://github.com/ViktorBarzin/infra/tree/master/stacks/navidrome"
+  },
+  "forgejo": {
+    "title": "Forgejo",
+    "what": "The private Git server: code, issues and the tracker the AI agents work from, mirrored to GitHub.",
+    "number": "121 repositories",
+    "number_source": "kubectl exec -n dbaas <cnpg primary> -c postgres -- psql -d forgejo -Atc \"select count(*) from repository\" (2026-12-29 ~16:40 UTC)",
+    "link": "https://github.com/ViktorBarzin/infra/tree/master/stacks/forgejo"
+  },
+  "monitoring": {
+    "title": "Monitoring",
+    "what": "Prometheus, Grafana, Loki and Uptime Kuma collect metrics and logs, draw dashboards and raise alerts.",
+    "number": "689 alert rules",
+    "number_source": "homelab metrics query 'sum(prometheus_rule_group_rules)' = 689; 'prometheus_tsdb_head_series' = 201,571 live series (2026-12-29 ~16:40 UTC)",
+    "link": "https://github.com/ViktorBarzin/infra/tree/master/stacks/monitoring"
+  },
+  "traefik": {
+    "title": "Traefik",
+    "what": "The front door: routes every web request to the right app, with HTTPS, sign-in checks and rate limits.",
+    "number": "516k requests a day",
+    "number_source": "homelab metrics query 'sum(increase(traefik_entrypoint_requests_total[24h]))' = 515,713 (2026-12-29 ~16:40 UTC); 196 distinct ingress hosts from kubectl get ingress -A.",
+    "link": "https://github.com/ViktorBarzin/infra/tree/master/stacks/traefik"
+  },
+  "postgres": {
+    "title": "PostgreSQL (CNPG)",
+    "what": "One shared, replicated PostgreSQL cluster that most apps keep their data in, run by the CloudNativePG operator.",
+    "number": "66 databases, 26 GB",
+    "number_source": "kubectl exec -n dbaas <cnpg primary> -c postgres -- psql -Atc \"SELECT count(*) FROM pg_database WHERE NOT datistemplate AND datname<>'postgres'\"; sum(pg_database_size) = 26 GB (2026-12-29 ~16:40 UTC); 2 instances.",
+    "link": "https://github.com/ViktorBarzin/infra/tree/master/stacks/cnpg"
+  },
+  "llm": {
+    "title": "Local LLM",
+    "what": "llama.cpp runs a language model on the T4, so small AI tasks stay at home and cost nothing.",
+    "number": "Qwen3 8B, 8k context",
+    "number_source": "kubectl get configmap llama-swap-config -n llama-cpp: one model, qwen3-8b, -c 8192, all layers on the GPU (2026-12-29 ~16:40 UTC)",
+    "link": "https://github.com/ViktorBarzin/infra/tree/master/stacks/llama-cpp"
+  },
+  "agents-hq": {
+    "title": "Agents HQ",
+    "what": "claude-agent-service: the service that starts the AI agents (alert fixer, issue responder, TV fixers) and keeps their run logs.",
+    "number": "735 agent runs logged",
+    "number_source": "find /persistent/fixer-runs -type f | wc -l in the claude-agent-service pod, runs since 26 Aug 2026 (2026-12-29 ~16:40 UTC); 539 are alert-fixer runs, matching alert_fixer_runs_total.",
+    "link": "https://github.com/ViktorBarzin/claude-agent-service"
+  },
+  "wrongmove": {
+    "title": "Wrongmove",
+    "what": "Viktor's London flat-search app: it collects listings, adds floor area, prices and travel times, and alerts on good matches.",
+    "number": "398,656 listings tracked",
+    "number_source": "kubectl exec -n dbaas <cnpg primary> -c postgres -- psql -d wrongmove -Atc \"select count(*) from listings\" (2026-12-29 ~16:40 UTC); 132,162 live.",
+    "link": "https://github.com/ViktorBarzin/infra/tree/master/stacks/real-estate-crawler"
+  }
+}

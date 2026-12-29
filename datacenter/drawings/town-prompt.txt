@@ -1,0 +1,22 @@
+Using the attached poster as the exact style reference (same steampunk infographic painting, sepia, brass, golden light, same animal characters, engraved labelled callout boxes), draw scene 3: "THE CLUSTER TOWN". Wide 3:2, a bird's-eye view of a busy little steampunk town where every building is a service.
+
+Buildings, each with one short sign, spelled exactly:
+- a photo studio with camera on the roof: "Immich: photos"
+- a post office with filing cabinets: "Paperless: letters"
+- a town hall with a calendar clock: "Nextcloud: calendars, files"
+- a bank vault building: "Vaultwarden: passwords"
+- a cottage with a smart weather vane: "Home Assistant"
+- a watchtower with camera lenses: "Frigate: cameras"
+- a cinema with a marquee: "Stremio"
+- a TV broadcast tower with an F1 car flag: "tv: live TV and F1"
+- a music hall: "Music and audiobooks"
+- a workshop with a woodpecker on the roof: "Forgejo: code"
+- an observatory with telescopes and gauges: "Monitoring"
+- the town gate with an otter and turnstiles: "Traefik: the front door"
+- a water reservoir of glowing liquid: "Postgres"
+- a forge with an orange furnace: "LLMs on the T4"
+- a busy office with many small owls and foxes at desks: "Agents HQ"
+- an estate agent shop with a map of London: "Wrongmove: flat hunt"
+Streets carry glowing blue packets between buildings. Title banner at top: "THE CLUSTER TOWN: 100+ SERVICES".
+
+Callouts must be short and spelled exactly as given. No other text. Readable at 900 px wide.

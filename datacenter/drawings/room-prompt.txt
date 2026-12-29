@@ -1,0 +1,16 @@
+Create one wide 3:2 illustration in a warm steampunk infographic style: detailed hand-drawn digital painting, sepia, brass and copper, soft golden light, labelled callout boxes with arrows in an old engraved font, like a Victorian technical poster. Title banner at top: "THE MINI DATACENTER: WHO KEEPS IT RUNNING".
+
+Scene: a cutaway of a cosy home room. On the wall hangs a black server cabinet (based on the attached photos) drawn as a steam-powered machine: a Dell R730 server with its lid open, rows of glowing blue LEDs, a small furnace labelled "NVIDIA T4" glowing orange inside it, and below it big battery units labelled "UPS". Brass pipes carry glowing packets out of the cabinet to little houses labelled "Family and friends".
+
+Characters (small anthropomorphic animals in work clothes, like a busy town of workers):
+- a woodpecker on a ladder hammering in new parts, label "Woodpecker: applies every change"
+- a fox in a conductor's coat reading a red alarm bell, label "Alert fixer: finds the root cause"
+- an owl at a desk sorting letters, label "Issue responder"
+- a badger guarding a heavy round vault door, label "Vault: every secret"
+- a gatekeeper otter at a turnstile checking tickets, label "Authentik: sign-in"
+- armoured hedgehogs at the front gate, label "CrowdSec"
+- a ship's wheel with 6 spokes driving the cabinet, label "Kubernetes, 6 nodes"
+- a scroll of blueprints labelled "OpenTofu: all of it in code"
+- in the corner, a man in a hoodie asleep in an armchair with a pager on his chest, label "Me: on-call"
+
+Callouts must be short and spelled exactly as given. No other text. Keep the composition readable at 900 px wide.
